@@ -45,7 +45,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inizio"><i>TM</i>Trail Città di Malnate</a>
-  <nav aria-label="Sezioni"><a href="#gara">La gara</a><a href="#edizioni">Edizioni</a><a href="#progetto">Progetto 2027</a><a href="#sponsor">Sponsor</a><a href="#contatti">Contatti</a></nav>
+  <nav aria-label="Sezioni"><a href="#gara">La gara</a><a href="#edizioni">Edizioni</a><a href="#progetto">Progetto 2027</a><a href="#sponsor">Sponsor</a></nav>
 </div></header>
 
 <style>
@@ -164,7 +164,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
     <div>
       <h3>250 preiscritti, due circuiti, la prima maglietta</h3>
       <ul class="pills"><li>250 preiscritti (+150%)</li><li>Maglietta tecnica ai primi 100</li><li>Ristoro dello chef</li></ul>
-      <p>La seconda edizione entra anche nel circuito Insubrico Run Italia–Svizzera. I primi 100 preiscritti ricevono in regalo la maglietta tecnica della gara, e all'arrivo il ristoro si fa da festa: pasticcini preparati dallo chef del Diodona. Premi offerti da Diodona Spazio &amp; Ristorante e Ristorante Fly.</p>
+      <p>La seconda edizione entra anche nel circuito Insubrico Run Italia–Svizzera. I primi 100 preiscritti ricevono in regalo la maglietta tecnica della gara, e all'arrivo il ristoro si fa da festa: pasticcini preparati dallo chef del Diodona.</p>
       <div class="links"><a href="https://asdatleticamalnate.com/trail-citta-di-malnate-2026/">Pagina dell'edizione 2026</a></div>
     </div>
   </article>
@@ -231,37 +231,29 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
     <div><b>Contatto diretto</b><p>Il vostro buono o la vostra offerta arriva a ogni iscritto con il pacco gara digitale.</p></div>
   </div>
   <p class="small">Per le imprese le sponsorizzazioni alle associazioni sportive dilettantistiche sono spese di pubblicità deducibili (art. 12, c. 3, D.Lgs. 36/2021): verificate i dettagli con il vostro commercialista. Accettiamo anche sponsorizzazioni tecniche in prodotti o servizi.</p>
-  <a class="btn solid" href="#contatti">Contattaci per la proposta di sponsorizzazione</a>
-  <p class="thanks" style="margin-top:30px">Hanno già sostenuto la gara: <strong>Diodona Spazio &amp; Ristorante</strong> e <strong>Ristorante Fly</strong>.</p>
-</div></section>
-
-<style>
-.cont .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.card{background:var(--pine2);border-left:6px solid var(--gold);border-radius:6px;padding:26px 28px}
-.card p{margin:0 0 8px}.card a{color:var(--goldink);font-weight:600}
-.mem{color:var(--mute);max-width:56ch}
-@media(max-width:760px){.cont .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="cont band" id="contatti"><div class="wrap">
-  <div>
-    <h2>Contatti</h2>
-    <p class="mem">Per iscrizioni, informazioni e sponsorizzazioni scriveteci attraverso il sito dell'associazione o i suoi canali social.</p>
-  </div>
-  <div class="card">
-    <p><strong>A.S.D. Atletica Malnate</strong></p>
-    <p>Sito: <a href="https://asdatleticamalnate.com/">asdatleticamalnate.com</a></p>
-    <p>Referente sponsor: Ignazio Gallo</p>
-  </div>
 </div></section>
 
 <style>
 footer{background:#0d2418;color:#b9d2c1;padding:30px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+footer b{color:#fff}
 </style>
 <footer><div class="wrap">
   <span>Trail Città di Malnate – Memorial Enzo Pronesti</span>
   <span>Organizzato da A.S.D. Atletica Malnate</span>
+  <span id="visite" hidden>Visite al sito: <b id="nvis"></b></span>
 </div></footer>
+
+<script data-goatcounter="https://trailmalnate.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+{
+  const box = document.getElementById('visite'), num = document.getElementById('nvis');
+  fetch('https://trailmalnate.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.count) { num.textContent = String(d.count); box.hidden = false; } })
+    .catch(() => {});
+}
+</script>
 
 </body>
 </html>
